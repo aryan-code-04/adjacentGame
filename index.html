@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+   
+</head>
+<body>
+    <!-- <h1>WELCOME !</h1> -->
+    <!--  -->
+    <div class="wrapper">
+            <div class="outerBlock">
+        <!-- <div class="block">1</div> -->
+    </div>
+    </div>
+
+    <div class="popUp" id="popup">
+        <p style="font-size: 25px; font-weight: bold;">Click the button to start the game</p>
+        <button type="button" class="btn" onclick="start()">Start the Game</button>
+    </div>
+    <div class="winPopu" id="winPopup">
+        <p style="font-size: 25px; font-weight: bold;">Congratulations ! You Won!</p>
+        <button type="button" class="btn" onclick="afterCheck(1)">Click To Restart</button>
+    
+    </div>
+    <div class="lostPopu" style="background-color:red;" id="lostPopup">
+        <p style="font-size: 25px; font-weight: bold;">Ohh! You Lost!</p>
+        <button type="button" class="btn" style="background-color: pink" onclick="afterCheck(0)">Click To Restart</button>
+    
+    </div>
+    <div class="flex">
+        <div class="btnParent">
+            <button class="btnReArrange" id="reArrange" onclick="ReArrange()" >Rearrange</button>
+    
+        </div>
+            
+        <!-- <div class="chekparent" id="checkBtn">
+            <button class="checkButton"  onclick="check()">Check</button>
+        </div> -->
+    </div>
+    
+    <script>
+        
+        const nList=[
+            {
+                className:"block",
+                number:1,
+                inWord:"One",
+                color:"#00fce0"
+            },
+            {
+                className:"block",
+                number:2,
+                inWord:"Two",
+                color:"#4DDBFF"
+            },
+            {
+                className:"block",
+                number:3,
+                inWord:"Three",
+                color:"#CCFF00"
+            },
+            {
+                className:"block",
+                number:4,
+                inWord:"Four",
+                color:"#ff476d"
+            },
+            {
+                className:"block",
+                number:5,
+                inWord:"Five",
+                color:"white"
+            },
+           
+            {
+                className:"block",
+                number:6,
+                inWord:"Six",
+                color:"yellow green"
+            },
+            {
+                className:"block",
+                number:7,
+                inWord:"Seven",
+                color:"violet"
+            },
+            {
+                className:"block",
+                number:8,
+                inWord:"Eight",
+                color:"orange"
+            },
+            {
+                className:"emptyBlock",
+                number:'',
+                inWord:"Zero",
+                color:""
+            },
+        ]
+        const nList1=[
+
+            {
+                className:"block",
+                number:1,
+                inWord:"One"
+            },
+            {
+                className:"block",
+                number:2,
+                inWord:"Two"
+            },
+            {
+                className:"block",
+                number:3,
+                inWord:"Three"
+            },
+            {
+                className:"block",
+                number:4,
+                inWord:"Four"
+            },
+            {
+                className:"block",
+                number:5,
+                inWord:"Five"
+            },
+           
+            {
+                className:"block",
+                number:6,
+                inWord:"Six"
+            },
+            {
+                className:"block",
+                number:7,
+                inWord:"Seven"
+            },
+            {
+                className:"block",
+                number:8,
+                inWord:"Eight"
+            },
+            {
+                className:"emptyBlock",
+                number:0,
+                inWord:"Zero"
+            },
+        ]
+        const ReArrangeBtn=document.getElementById('reArrange');
+        const checkButton=document.getElementById('checkBtn');
+        const group=document.querySelector(".outerBlock");
+        const wonPopup=document.getElementById('winPopup');
+        const lostPopup=document.getElementById('lostPopup');
+    function start(){
+        const popUp=document.getElementById('popup');
+       
+       popUp.style="display:none";
+       ReArrangeBtn.style="display:flex";
+    //    checkButton.style="display:flex";
+       populate();
+       console.log("popUp");
+        ReArrange();
+    }
+        function afterCheck(checkValue){
+           if(checkValue==1)
+           {
+            wonPopup.style="display:none";
+            ReArrange();
+           }
+           else{
+            // lostPopup.style=" background-color: red";
+            lostPopup.style="display:none";
+            ReArrange();
+           }
+        }
+        function ReArrange(){
+            var str1=``;
+            var j=0;
+            while(j<9)
+            {
+                var flag=0;
+                var value=Math.floor(Math.random()*nList.length);
+               var  zero=nList[0];
+               var ra=nList[value];
+               nList[0]=ra;
+               nList[value]=zero;
+               j++;
+                // for(i=0;i<j;i++)
+                // {
+                //     if(nList[value]==nList[i]){
+                //         flag++;
+                //         console.log("entering");
+                //         break;
+                //     }
+                // }
+                // if(flag>0){
+                //     flag=0
+                // }
+                // else{
+                //     j=j+1;
+                //    nList[j] =nList[value];
+                //    console.log(j+"="+nList[j]['number']);
+                     
+                // }
+               
+             }
+             populate();
+        }
+        var zeroIndex=0;
+        function populate()
+        
+        {
+           
+            var str=``;
+            for(var i=0;i<9;i++)
+            {
+                str+=`<div onclick=swap(${i}) class="${nList[i]['className']}" style="background-color:${nList[i]['color']}" >
+                    ${nList[i]['number']}</div>`;   
+                    if(nList[i]['number']==0)
+                    {
+                         zeroIndex=i;
+                     }    
+            }
+            group.innerHTML=str;
+            
+        }
+        function check(){
+            var flag=0;
+            for(var i=0;i<9;i++)
+            {
+                if(nList[i]['number']==nList1[i]['number']){
+                    flag++;
+                    console.log("Entering ");
+                }
+                else{
+                    break;
+                }
+            }
+            if(flag==9){
+                wonPopup.style="display:flex";
+            }
+            else{
+                // lostPopup.style="display:flex";
+                // console.log('lose');
+            }
+        }
+        function swap(index)
+        {
+            if(zeroIndex==0 && (index==1 || index==3))
+            {
+                var box=nList[index];
+                var empty=nList[zeroIndex];
+                nList[index]=empty;
+                nList[zeroIndex]=box;
+                zeroIndex=index;
+
+            }
+            if(zeroIndex==1 && (index==0 || index==2 ||index==4))
+            {
+                var box=nList[index];
+                var empty=nList[zeroIndex];
+                nList[index]=empty;
+                nList[zeroIndex]=box;
+                zeroIndex=index;
+
+            }
+            if(zeroIndex==2 && (index==1 || index==5))
+            {
+                var box=nList[index];
+                var empty=nList[zeroIndex];
+                nList[index]=empty;
+                nList[zeroIndex]=box;
+                zeroIndex=index;
+
+            }
+            if(zeroIndex==3 && (index==0 || index==4||index==6))
+            {
+                var box=nList[index];
+                var empty=nList[zeroIndex];
+                nList[index]=empty;
+                nList[zeroIndex]=box;
+                zeroIndex=index;
+
+            }
+            if(zeroIndex==4 && (index==1 || index==3||index==5||index==7))
+            {
+                var box=nList[index];
+                var empty=nList[zeroIndex];
+                nList[index]=empty;
+                nList[zeroIndex]=box;
+                zeroIndex=index;
+
+            }
+            if(zeroIndex==5 && (index==2 || index==4||index==8))
+            {
+                var box=nList[index];
+                var empty=nList[zeroIndex];
+                nList[index]=empty;
+                nList[zeroIndex]=box;
+                zeroIndex=index;
+
+            }
+            if(zeroIndex==6 && (index==3 || index==7))
+            {
+                var box=nList[index];
+                var empty=nList[zeroIndex];
+                nList[index]=empty;
+                nList[zeroIndex]=box;
+                zeroIndex=index;
+
+            }
+            if(zeroIndex==7 && (index==6 || index==8||index==4))
+            {
+                var box=nList[index];
+                var empty=nList[zeroIndex];
+                nList[index]=empty;
+                nList[zeroIndex]=box;
+                zeroIndex=index;
+
+            }
+            if(zeroIndex==8 && (index==7 || index==5))
+            {
+                var box=nList[index];
+                var empty=nList[zeroIndex];
+                nList[index]=empty;
+                nList[zeroIndex]=box;
+                zeroIndex=index;
+
+            }
+            populate();
+            check();
+        }
+    </script>
+    
+</body>
+</html>
